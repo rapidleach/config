@@ -17,7 +17,11 @@
 #include "lcd_registers.h"
 #include "lcd_mode.h"
 #if (CONFIG_USE_8BIT_BUS==1)
+#if defined(ARDUINO_ARCH_ESP32) || defined(ESP32)
+#include "mcu_8bit_magic_esp32.h"
+#else
 #include "mcu_8bit_magic.h"
+#endif
 #elif (CONFIG_USE_8BIT_BUS==0)
 #include "mcu_16bit_magic.h"
 #endif

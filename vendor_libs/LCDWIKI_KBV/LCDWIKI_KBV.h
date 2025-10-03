@@ -107,6 +107,12 @@ class LCDWIKI_KBV:public LCDWIKI_GUI
 								  csPinUnset,  cdPinUnset,	wrPinUnset,  rdPinUnset,
 								  _reset;
 		  #endif
+          #if defined(ARDUINO_ARCH_ESP32) || defined(ESP32)
+                // For ESP32 breakout wiring, we only need the bit masks and reset pin storage
+                uint8_t  _reset;
+                uint64_t csPinSet,  cdPinSet,  wrPinSet,  rdPinSet;
+                uint64_t csPinUnset,cdPinUnset,wrPinUnset,rdPinUnset;
+          #endif
 			  
 	 #endif
 };
